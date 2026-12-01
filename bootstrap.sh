@@ -8,7 +8,8 @@ dpkg --add-architecture i386
 apt-get update -qq
 apt-get install -q -y --no-install-recommends ca-certificates git gpg make msitools nsis sudo tar unzip wget wine winetricks xz-utils zstd
 
-winetricks win7
+# Ubuntu 24.04 /usr/bin/wine is a shell wrapper winetricks can't identify
+WINE=/usr/lib/wine/wine64 winetricks win7
 wget -q -O /tmp/sbcl-1.4.14-x86-64-windows-binary.msi "https://sourceforge.net/projects/sbcl/files/sbcl/1.4.14/sbcl-1.4.14-x86-64-windows-binary.msi/download"
 msiextract -C /tmp /tmp/sbcl-1.4.14-x86-64-windows-binary.msi
 mv /tmp/PFiles/Steel\ Bank\ Common\ Lisp/ ~/.wine/drive_c/Program\ Files/

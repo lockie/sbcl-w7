@@ -4,7 +4,7 @@ env:
   SBCL_VERSION: 2.6.11
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
